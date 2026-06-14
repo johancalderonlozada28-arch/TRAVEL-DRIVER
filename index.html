@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma de formación de Travel Driver Academy para la obtención del Certificado de Aptitud Profesional (CAP) de Conductores de Mercancías.">
+  <title>Travel Driver Academy - Formación CAP Profesional</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       MAIN HEADER (Shared across app views)
+       ========================================== -->
+  <header class="main-header d-none" id="main-app-header">
+    <div class="brand-wrapper">
+      <!-- Shield Logo SVG -->
+      <svg class="brand-logo-img" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 0L20 40V110C20 165.5 54.3 214.3 100 220C145.7 214.3 180 165.5 180 110V40L100 0Z" fill="#0B1B3D"/>
+        <path d="M100 15L32 49V110C32 157.3 61.3 199.1 100 204.8V15Z" fill="#0A327E"/>
+        <path d="M100 15V204.8C138.7 199.1 168 157.3 168 110V49L100 15Z" fill="#0057FF"/>
+        <path d="M100 60H65V90H100V130H65V160H100V180H50V40H100V60Z" fill="#FFFFFF"/>
+        <path d="M110 40H150V60H135V180H110V40Z" fill="#FFFFFF"/>
+      </svg>
+      <div class="brand-info">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="brand-name">TRAVEL DRIVER</span>
+          <svg viewBox="0 0 750 500" width="18" height="12" style="border-radius: 1px; box-shadow: 0 1px 2px rgba(0,0,0,0.25); flex-shrink: 0;" aria-hidden="true">
+            <rect width="750" height="500" fill="#c60b1e"/>
+            <rect y="125" width="750" height="250" fill="#fbef10"/>
+          </svg>
+        </div>
+        <span class="brand-tagline">Formación Profesional para Conductores</span>
+      </div>
+    </div>
+
+    <!-- Active view/course context indicator -->
+    <div class="header-context">
+      <div class="header-context-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <span class="header-context-text" id="hdr-context-text">Cargando...</span>
+    </div>
+
+    <div class="header-actions">
+      <!-- Dark/Light theme toggle -->
+      <button class="btn-toggle-theme" id="btn-theme-toggle" title="Cambiar tema">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+
+      <!-- Profile indicator & logout option -->
+      <div class="user-profile-badge" id="hdr-user-profile-badge">
+        <div class="user-avatar" id="hdr-user-avatar">--</div>
+        <span class="user-name" id="hdr-user-name">Estudiante</span>
+        <button style="background:none; border:none; margin-left:8px; cursor:pointer; color:var(--text-muted);" id="btn-hdr-logout" title="Cerrar Sesión">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       1. VIEW: PORTADA / LOGIN SCREEN
+       ========================================== -->
+  <main class="landing-portal-container" id="view-login">
+    <div class="landing-hero-grid">
+      <!-- Left Column: CAP presentation -->
+      <div class="landing-presentation-col">
+        <div class="official-cap-badge">
+          <svg viewBox="0 0 750 500" width="22" height="14" style="border-radius: 1px; box-shadow: 0 1px 2px rgba(255,255,255,0.3); flex-shrink: 0;" aria-hidden="true">
+            <rect width="750" height="500" fill="#c60b1e"/>
+            <rect y="125" width="750" height="250" fill="#fbef10"/>
+          </svg>
+          <span>FORMACIÓN OBTENCIÓN CAP</span>
+        </div>
+        <h1 class="landing-hero-title">CAP <span class="highlight-cyan">MERCANCÍAS</span></h1>
+        <p class="landing-hero-subtitle">Certificado de Aptitud Profesional para el Transporte de Mercancías</p>
+        
+        <div class="landing-road-tag">
+          <!-- Handcrafted Road SVG -->
+          <svg class="road-svg-icon" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="4" style="width: 32px; height: 26px;">
+            <line x1="20" y1="60" x2="45" y2="0"/>
+            <line x1="80" y1="60" x2="55" y2="0"/>
+            <line x1="50" y1="60" x2="50" y2="45" stroke-dasharray="6,6"/>
+            <line x1="50" y1="35" x2="50" y2="20" stroke-dasharray="6,6"/>
+            <line x1="50" y1="10" x2="50" y2="0" stroke-dasharray="6,6"/>
+          </svg>
+          <span>Conduciendo hacia tu futuro profesional.</span>
+        </div>
+      </div>
+      
+      <!-- Right Column: Login Card overlaying the Truck image -->
+      <div class="landing-form-col" style="background-image: url('assets/truck_banner.png');">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <h2 class="auth-title">Acceso Alumnos</h2>
+            <p class="auth-subtitle">Inicia sesión para ver tus formaciones</p>
+          </div>
+          
+          <div class="auth-error-message d-none" id="login-error"></div>
+
+          <form id="login-form">
+            <div class="auth-form-group">
+              <label class="auth-label" for="login-username">Usuario de Acceso</label>
+              <div class="auth-input-wrapper">
+                <span class="auth-icon-left">👤</span>
+                <input class="auth-input" type="text" id="login-username" name="username" autocomplete="username" placeholder="Introduce tu usuario" required>
+              </div>
+            </div>
+
+            <div class="auth-form-group">
+              <label class="auth-label" for="login-password">Contraseña</label>
+              <div class="auth-input-wrapper">
+                <span class="auth-icon-left">🔒</span>
+                <input class="auth-input" type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Introduce tu contraseña" required>
+              </div>
+            </div>
+
+            <button class="auth-btn-submit" type="submit">Entrar en la Academia</button>
+          </form>
+
+          <p class="auth-switch-prompt">
+            ¿Aún no tienes cuenta? 
+            <span class="auth-switch-link" id="link-to-register">Regístrate gratis</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Horizontal features strip (exactly matching bottom row of user image) -->
+    <section class="landing-features-strip">
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">🎓</div>
+        <h3 class="landing-feature-title">Formación Profesional</h3>
+        <p class="landing-feature-desc">Contenidos actualizados y adaptados al CAP.</p>
+      </div>
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">🏅</div>
+        <h3 class="landing-feature-title">Calidad Garantizada</h3>
+        <p class="landing-feature-desc">Material didáctico claro, estructurado y fiable.</p>
+      </div>
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">⏱</div>
+        <h3 class="landing-feature-title">Aprende a tu Ritmo</h3>
+        <p class="landing-feature-desc">Avanza cuando quieras, donde quieras.</p>
+      </div>
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">📋</div>
+        <h3 class="landing-feature-title">Exámenes y Test</h3>
+        <p class="landing-feature-desc">Prepárate con preguntas tipo examen CAP.</p>
+      </div>
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">📍</div>
+        <h3 class="landing-feature-title">Tu Ruta al Éxito</h3>
+        <p class="landing-feature-desc">Estamos contigo en cada kilómetro del camino.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       2. VIEW: PORTADA / REGISTER SCREEN
+       ========================================== -->
+  <main class="landing-portal-container d-none" id="view-register">
+    <div class="landing-hero-grid">
+      <!-- Left Column: CAP presentation -->
+      <div class="landing-presentation-col">
+        <div class="official-cap-badge">
+          <svg viewBox="0 0 750 500" width="22" height="14" style="border-radius: 1px; box-shadow: 0 1px 2px rgba(255,255,255,0.3); flex-shrink: 0;" aria-hidden="true">
+            <rect width="750" height="500" fill="#c60b1e"/>
+            <rect y="125" width="750" height="250" fill="#fbef10"/>
+          </svg>
+          <span>FORMACIÓN OBTENCIÓN CAP</span>
+        </div>
+        <h1 class="landing-hero-title">CAP <span class="highlight-cyan">MERCANCÍAS</span></h1>
+        <p class="landing-hero-subtitle">Certificado de Aptitud Profesional para el Transporte de Mercancías</p>
+        
+        <div class="landing-road-tag">
+          <svg class="road-svg-icon" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="4" style="width: 32px; height: 26px;">
+            <line x1="20" y1="60" x2="45" y2="0"/>
+            <line x1="80" y1="60" x2="55" y2="0"/>
+            <line x1="50" y1="60" x2="50" y2="45" stroke-dasharray="6,6"/>
+            <line x1="50" y1="35" x2="50" y2="20" stroke-dasharray="6,6"/>
+            <line x1="50" y1="10" x2="50" y2="0" stroke-dasharray="6,6"/>
+          </svg>
+          <span>Conduciendo hacia tu futuro profesional.</span>
+        </div>
+      </div>
+      
+      <!-- Right Column: Register Card overlaying the Truck image -->
+      <div class="landing-form-col" style="background-image: url('assets/truck_banner.png');">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <h2 class="auth-title">Crear Cuenta</h2>
+            <p class="auth-subtitle">Regístrate para comenzar tu preparación</p>
+          </div>
+          
+          <div class="auth-error-message d-none" id="register-error"></div>
+
+          <form id="register-form">
+            <div class="auth-form-group">
+              <label class="auth-label" for="register-fullname">Nombre y Apellidos</label>
+              <div class="auth-input-wrapper">
+                <span class="auth-icon-left">📝</span>
+                <input class="auth-input" type="text" id="register-fullname" name="fullname" autocomplete="name" placeholder="Ej: Juan Pérez Martínez" required>
+              </div>
+            </div>
+
+            <div class="auth-form-group">
+              <label class="auth-label" for="register-username">Nombre de Usuario</label>
+              <div class="auth-input-wrapper">
+                <span class="auth-icon-left">👤</span>
+                <input class="auth-input" type="text" id="register-username" name="username" autocomplete="username" placeholder="Mínimo 4 caracteres" required>
+              </div>
+            </div>
+
+            <div class="auth-form-group">
+              <label class="auth-label" for="register-password">Contraseña de Acceso</label>
+              <div class="auth-input-wrapper">
+                <span class="auth-icon-left">🔒</span>
+                <input class="auth-input" type="password" id="register-password" name="password" autocomplete="new-password" placeholder="Mínimo 5 caracteres" required>
+              </div>
+            </div>
+
+            <button class="auth-btn-submit" type="submit">Confirmar Registro</button>
+          </form>
+
+          <p class="auth-switch-prompt">
+            ¿Ya tienes una cuenta? 
+            <span class="auth-switch-link" id="link-to-login">Inicia Sesión</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Horizontal features strip -->
+    <section class="landing-features-strip">
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">🎓</div>
+        <h3 class="landing-feature-title">Formación Profesional</h3>
+        <p class="landing-feature-desc">Contenidos actualizados y adaptados al CAP.</p>
+      </div>
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">🏅</div>
+        <h3 class="landing-feature-title">Calidad Garantizada</h3>
+        <p class="landing-feature-desc">Material didáctico claro, estructurado y fiable.</p>
+      </div>
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">⏱</div>
+        <h3 class="landing-feature-title">Aprende a tu Ritmo</h3>
+        <p class="landing-feature-desc">Avanza cuando quieras, donde quieras.</p>
+      </div>
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">📋</div>
+        <h3 class="landing-feature-title">Exámenes y Test</h3>
+        <p class="landing-feature-desc">Prepárate con preguntas tipo examen CAP.</p>
+      </div>
+      <div class="landing-feature-card">
+        <div class="landing-feature-circle">📍</div>
+        <h3 class="landing-feature-title">Tu Ruta al Éxito</h3>
+        <p class="landing-feature-desc">Estamos contigo en cada kilómetro del camino.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       3. VIEW: STUDENT DASHBOARD
+       ========================================== -->
+  <main class="app-wrapper d-none" id="view-dashboard">
+    <!-- Hero Banner with truck image (simulating image theme) -->
+    <section class="hero-banner">
+      <div class="hero-content">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <span class="hero-subtitle" style="margin-bottom: 0;">Preparación de Transportistas</span>
+          <svg viewBox="0 0 750 500" width="20" height="13" style="border-radius: 1px; box-shadow: 0 1px 2px rgba(255,255,255,0.25); flex-shrink: 0;" aria-hidden="true">
+            <rect width="750" height="500" fill="#c60b1e"/>
+            <rect y="125" width="750" height="250" fill="#fbef10"/>
+          </svg>
+        </div>
+        <h2 class="hero-title">CAP <span>MERCANCÍAS</span></h2>
+        <p class="hero-description">
+          Consigue tu Certificado de Aptitud Profesional para el Transporte de Mercancías. Estudia a tu ritmo y prepárate para el test con nuestro simulador inteligente.
+        </p>
+        <div class="hero-footer-badges">
+          <div class="badge-item">
+            <span class="badge-item-icon">🚚</span>
+            <span class="badge-item-text">Conduciendo hacia tu futuro profesional</span>
+          </div>
+        </div>
+      </div>
+      <!-- Right image column, loading the generated background -->
+      <div class="hero-image-wrapper" style="background-image: url('assets/truck_banner.png');"></div>
+    </section>
+
+    <!-- Quick Statistics Panel -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-details">
+          <span class="stat-value" id="stat-modules-progress">0 / 4</span>
+          <span class="stat-label">Módulos Completos</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon success">⭐</div>
+        <div class="stat-details">
+          <span class="stat-value" id="stat-average-score">-</span>
+          <span class="stat-label">Nota Media Test</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon warning">📝</div>
+        <div class="stat-details">
+          <span class="stat-value" id="stat-total-exams">0</span>
+          <span class="stat-label">Exámenes Hechos</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon danger">📈</div>
+        <div class="stat-details">
+          <span class="stat-value" id="stat-overall-progress">0%</span>
+          <span class="stat-label">Progreso Teoría</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Two-Column Content -->
+    <div class="dashboard-layout">
+      <!-- Left: Modules block list -->
+      <section class="dashboard-main-content">
+        <div class="section-title-wrapper">
+          <h2 class="section-title">Temario y Contenidos <span class="section-title-tag">Preparación CAP</span></h2>
+        </div>
+        <div class="modules-container" id="dashboard-modules-list">
+          <!-- Dynamic rendering from app.js -->
+        </div>
+      </section>
+
+      <!-- Right: Sidebar with Exam CTA and Features list (matching footer text of reference image) -->
+      <aside class="dashboard-sidebar">
+        <!-- Simulator Call-To-Action Card -->
+        <div class="cta-exam-card">
+          <div class="cta-exam-icon">⚡</div>
+          <h3 class="cta-exam-title">Simulador de Examen CAP</h3>
+          <p class="cta-exam-description">
+            Prueba tus conocimientos con un test real que emula el examen del Ministerio de Fomento.
+          </p>
+          <div class="cta-exam-specs">
+            <div class="cta-exam-spec-item">
+              <span>⏱</span> <strong>Duración:</strong> 20 minutos
+            </div>
+            <div class="cta-exam-spec-item">
+              <span>📋</span> <strong>Formato:</strong> 20 preguntas (4 opciones)
+            </div>
+            <div class="cta-exam-spec-item">
+              <span>⚖</span> <strong>Baremo:</strong> Correcta (+1.0) | Fallo (-0.5)
+            </div>
+          </div>
+          <button class="btn-start-exam" id="btn-sidebar-start-exam">Iniciar Simulacro</button>
+        </div>
+
+        <!-- Quality checklist corresponding to features at bottom of user image -->
+        <div class="features-sidebar-list">
+          <h3 class="sheet-title" style="margin-bottom: 15px;">Garantías Académicas</h3>
+          
+          <div class="sidebar-feature-item">
+            <div class="sidebar-feature-icon">🎓</div>
+            <div>
+              <h4 class="sidebar-feature-title">Formación Profesional</h4>
+              <p class="sidebar-feature-desc">Contenidos actualizados y adaptados al temario CAP.</p>
+            </div>
+          </div>
+
+          <div class="sidebar-feature-item">
+            <div class="sidebar-feature-icon">🏅</div>
+            <div>
+              <h4 class="sidebar-feature-title">Calidad Garantizada</h4>
+              <p class="sidebar-feature-desc">Material didáctico claro, estructurado y fiable.</p>
+            </div>
+          </div>
+
+          <div class="sidebar-feature-item">
+            <div class="sidebar-feature-icon">⏱</div>
+            <div>
+              <h4 class="sidebar-feature-title">Aprende a tu Ritmo</h4>
+              <p class="sidebar-feature-desc">Avanza cuando quieras, desde donde quieras.</p>
+            </div>
+          </div>
+
+          <div class="sidebar-feature-item">
+            <div class="sidebar-feature-icon">📋</div>
+            <div>
+              <h4 class="sidebar-feature-title">Exámenes y Test</h4>
+              <p class="sidebar-feature-desc">Prepárate con preguntas reales del examen.</p>
+            </div>
+          </div>
+
+          <div class="sidebar-feature-item">
+            <div class="sidebar-feature-icon">📍</div>
+            <div>
+              <h4 class="sidebar-feature-title">Tu Ruta al Éxito</h4>
+              <p class="sidebar-feature-desc">Estamos contigo en cada kilómetro del camino.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       4. VIEW: MODULE LEARNING VIEWER (SLIDE READER)
+       ========================================== -->
+  <main class="app-wrapper d-none" id="view-module-viewer">
+    <div class="module-viewer-container">
+      <div class="module-navigation-header">
+        <button class="btn-back-to-dashboard" id="btn-back-dashboard">
+          <span>⬅</span> Volver al Panel
+        </button>
+      </div>
+
+      <!-- Main Slide Reader View Card -->
+      <article class="slide-reader-card">
+        <div class="slide-meta-info">
+          <span class="slide-module-title" id="reader-mod-number">MÓDULO X</span>
+          <span class="slide-counter" id="reader-slide-counter">00 / 00</span>
+        </div>
+
+        <div class="slide-content-area">
+          <h2 class="slide-content-title" id="reader-slide-title">Título de la Diapositiva</h2>
+          <p class="slide-text-block" id="reader-slide-text">Cuerpo explicativo de la formación...</p>
+          
+          <!-- Key highlight bar -->
+          <div class="slide-highlight-box" id="reader-slide-highlight">
+            Nota o recordatorio importante para el examen...
+          </div>
+          
+          <h4 style="margin-bottom: 12px; font-weight: 700; font-size: 0.95rem;">Puntos clave a recordar:</h4>
+          <ul class="slide-bullets-list" id="reader-slide-bullets">
+            <!-- Rendered by app.js -->
+          </ul>
+        </div>
+
+        <!-- Slide bottom options and page actions -->
+        <div class="slide-reader-footer">
+          <div class="slide-complete-wrapper" id="reader-complete-toggle">
+            <span class="checkbox-custom">✓</span>
+            <span>Marcar módulo como estudiado y completado</span>
+          </div>
+
+          <div class="slide-nav-buttons">
+            <button class="btn-slide-nav" id="btn-reader-prev">⬅ Anterior</button>
+            <button class="btn-slide-nav" id="btn-reader-next">Siguiente ➔</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       5. VIEW: EXAM SIMULATOR
+       ========================================== -->
+  <main class="app-wrapper d-none" id="view-exam-simulator">
+    <div class="exam-viewport">
+      <!-- Sticky active parameters bar -->
+      <div class="exam-sticky-bar">
+        <div class="exam-progress-tracker">
+          <span class="exam-progress-text" id="exam-q-counter-text">Pregunta 1 de 20</span>
+          <div class="exam-progress-bar-bg">
+            <div class="exam-progress-bar-fill" id="exam-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="exam-timer-wrapper" id="exam-timer-wrapper">
+          <span class="exam-timer-icon">⏱</span>
+          <span id="exam-timer-display">20:00</span>
+        </div>
+      </div>
+
+      <!-- Active Question Container -->
+      <section class="question-card">
+        <div class="question-header">
+          <span class="question-badge">Simulador Examen CAP</span>
+        </div>
+        <h3 class="question-stem" id="exam-q-text">Cargando pregunta...</h3>
+        
+        <div class="question-options-list" id="exam-options-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- Bottom Sheet Navigation Sheet of questions 1-20 -->
+      <section class="exam-navigation-sheet">
+        <h4 class="sheet-title">Hoja de Respuestas</h4>
+        <div class="sheet-grid" id="exam-sheet-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- Navigation buttons row -->
+      <div class="exam-actions-panel">
+        <button class="btn-exam-nav" id="btn-exam-prev">⬅ Pregunta Anterior</button>
+        <button class="btn-exam-nav" id="btn-exam-next">Siguiente Pregunta ➔</button>
+        <button class="btn-submit-exam d-none" id="btn-exam-submit">Finalizar y Entregar Test</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       6. VIEW: EXAM RESULTS & REVIEW
+       ========================================== -->
+  <main class="app-wrapper d-none" id="view-results-viewer">
+    <div class="results-viewport">
+      <div class="results-summary-card">
+        <div class="results-badge" id="results-badge-pass-fail">Resultado</div>
+        <div class="results-score-circle" id="results-circle">
+          <span class="results-score-val" id="results-score-num">0.0</span>
+          <span class="results-score-label">Puntos</span>
+        </div>
+        <h2 class="results-heading" id="results-hdr-text">Resultado del Simulacro</h2>
+        <p class="results-desc" id="results-desc-text">Resumen explicativo del examen...</p>
+
+        <!-- Stats details counts -->
+        <div class="results-stats-row">
+          <div class="results-stat-item">
+            <span class="results-stat-num correct" id="res-stat-correct">0</span>
+            <span class="results-stat-label">Aciertos</span>
+          </div>
+          <div class="results-stat-item">
+            <span class="results-stat-num incorrect" id="res-stat-incorrect">0</span>
+            <span class="results-stat-label">Fallos (-0.5)</span>
+          </div>
+          <div class="results-stat-item">
+            <span class="results-stat-num blank" id="res-stat-blank">0</span>
+            <span class="results-stat-label">En Blanco</span>
+          </div>
+        </div>
+
+        <!-- Call action buttons -->
+        <div class="results-actions">
+          <button class="btn-results-action" id="btn-results-dashboard">Volver al Panel</button>
+          <button class="btn-results-action" id="btn-results-retry">Repetir Test</button>
+          <button class="btn-results-action primary d-none" id="btn-view-certificate">Ver Diploma 🎓</button>
+        </div>
+      </div>
+
+      <!-- Question reviews checklist -->
+      <h3 class="review-answers-title">Revisión detallada de respuestas</h3>
+      <section id="results-review-container">
+        <!-- Rendered by app.js -->
+      </section>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       MAIN FOOTER (Matching Image layout)
+       ========================================== -->
+  <footer class="main-footer d-none" id="main-app-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <svg width="40" height="42" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 0L20 40V110C20 165.5 54.3 214.3 100 220C145.7 214.3 180 165.5 180 110V40L100 0Z" fill="#FFFFFF"/>
+          <path d="M100 15L32 49V110C32 157.3 61.3 199.1 100 204.8V15Z" fill="#0A327E"/>
+          <path d="M100 15V204.8C138.7 199.1 168 157.3 168 110V49L100 15Z" fill="#0057FF"/>
+          <path d="M100 60H65V90H100V130H65V160H100V180H50V40H100V60Z" fill="#FFFFFF"/>
+          <path d="M110 40H150V60H135V180H110V40Z" fill="#FFFFFF"/>
+        </svg>
+        <div class="footer-brand-text">
+          TRAVEL DRIVER
+          <span>Academy</span>
+        </div>
+      </div>
+
+      <div class="footer-center-url">
+        <span>🌐</span> traveldriveracademy.com
+      </div>
+
+      <div class="footer-social-links">
+        <a class="social-link" href="#" aria-label="Facebook">F</a>
+        <a class="social-link" href="#" aria-label="Instagram">I</a>
+        <a class="social-link" href="#" aria-label="YouTube">Y</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
